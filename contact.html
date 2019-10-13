@@ -50,7 +50,7 @@
                                     <ul>
                                         <li><a href="index.html">Home V1</a></li>
                                         <li><a href="index-v2.html">Home V2</a></li>
-                                        <li><a href="index-v3.html">Home V3</a></li>
+                                        <li><a href="index-v3.html">Home V3</a></li><li><a href="index-v4.html">Home V4</a></li>
                                     </ul>
                                 </li>
                                 <li><a href="about.html">About</a></li>
@@ -122,18 +122,18 @@
                      <div class="inner-title mb-4">
                         <h4 class="heading-4">Send Your Message</h4>
                      </div>
-                     <form action="#">
+                     <form action="mail.php" method="POST">
                         <div class="form-row">
                            <div class="col-md-6 form-group">
-                              <input class="form-control" type="text" placeholder="Your Name">
+                              <input class="form-control" type="text" name="name" placeholder="Your Name">
                            </div>
                            <div class="col-md-6 form-group">
-                              <input class="form-control" type="text" placeholder="Your Email">
+                              <input class="form-control" name="email" type="text" placeholder="Your Email">
                            </div>
                         </div>
                         <div class="form-row">
                            <div class="col-md-12 form-group">
-                              <textarea class="form-control" rows="5" placeholder="Type Comment"></textarea>
+                              <textarea class="form-control" name="message" rows="5" placeholder="Type Comment"></textarea>
                            </div>
                         </div>
                         <button type="submit" class="btn-submit">Send Message</button>

@@ -14,23 +14,23 @@
 */
     var File_Name = 'html-mingo.zip';
     var CSS_Files = [
-        './bower_components/bootstrap/dist/css/bootstrap.min.css',
+        './assets/css/bootstrap.min.css',
         './assets/css/responsive-menu.css',
         './assets/css/lightbox.min.css',
         './assets/css/fontawesome-all.min.css',
-        './bower_components/owl.carousel/dist/assets/owl.carousel.min.css',
-        './bower_components/aos/dist/aos.css'
+        './assets/css/owl.carousel.min.css',
+        './assets/css/aos.css'
     ];
     var JS_Files = [
-        './bower_components/jquery/dist/jquery.js',
-        './bower_components/bootstrap/dist/js/bootstrap.min.js',
+        './assets/js/jquery.js',
+        './assets/js/bootstrap.min.js',
         './assets/js/responsive-menu.js',
-        './bower_components/scrollup/dist/jquery.scrollUp.min.js',
+        './assets/js/jquery.scrollUp.min.js',
         './assets/js/lightbox.min.js',
         './assets/js/fontawesome.min.js',
         './assets/js/isotope.pkgd.min.js',
-        './bower_components/aos/dist/aos.js',
-        './bower_components/owl.carousel/dist/owl.carousel.min.js',
+        './assets/js/aos.js',
+        './assets/js/owl.carousel.min.js',
         './assets/js/app.js'
     ];
 	

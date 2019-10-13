@@ -22,6 +22,26 @@
             }
         });
     }
+    $(".featured-slider").owlCarousel({
+        autoplay: true,
+        dots: true,
+        nav: true,
+        loop: true,
+        margin: 30,
+        lazyLoad: true,
+        center: true,
+        responsive: {
+            0: {
+                items: 1
+            },
+            768: {
+                items: 1
+            },
+            1200: {
+                items: 1
+            }
+        }
+    });
     /* slimmenu */
     $('.slimmenu').slimmenu({
         resizeWidth: '991',
