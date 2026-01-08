@@ -256,7 +256,7 @@ task('serve', () => {
     });
 
     // Watch SCSS files
-    watch(config.paths.src.scss, series('sass')).on('change', browserSync.reload);
+    watch(config.paths.src.scss, series('sass', 'app-css')).on('change', browserSync.reload);
     
     // Watch JS files
     watch(['./assets/js/**/*.js', '!./assets/js/**/*.min.js'], series('js')).on('change', browserSync.reload);
