@@ -2,26 +2,57 @@
  * Themeix Gulp Package (https://themeix.com/)
  * Copyright 2016-2019 themeix team
  * Licensed under MIT
- * Available Main Task Command : production, gulp, zip
+ * Available Main Task Command : production, build, zip
  */
 
-(function() {
-    'use strict';
-/*
-=============================
-	Configure Options & Files 
-=============================
-*/
-    var File_Name = 'html-mingo.zip';
-    var CSS_Files = [
+'use strict';
+
+const { src, dest, task, watch, series, parallel } = require('gulp');
+const sass = require('sass');
+const gulpSass = require('gulp-sass');
+const cleanCSS = require('gulp-clean-css');
+const autoprefixer = require('gulp-autoprefixer');
+const concat = require('gulp-concat');
+const rename = require('gulp-rename');
+const terser = require('gulp-terser');
+const jshint = require('gulp-jshint');
+const plumber = require('gulp-plumber');
+const replace = require('gulp-replace');
+const size = require('gulp-size');
+const zip = require('gulp-zip');
+const del = require('del');
+const gulpCopy = require('gulp-copy');
+const inject = require('gulp-inject');
+const path = require('path');
+const browserSync = require('browser-sync').create();
+
+// Configuration
+const config = {
+    fileName: 'html-mingo.zip',
+    paths: {
+        src: {
+            scss: './assets/scss/**/*.scss',
+            scssMain: './assets/scss/*.scss',
+            css: './assets/css',
+            js: './assets/js',
+            html: './*.html',
+            dist: './dist/production'
+        },
+        dist: {
+            css: './dist/production/assets/css',
+            js: './dist/production/assets/js',
+            root: './dist/production'
+        }
+    },
+    cssFiles: [
         './assets/css/bootstrap.min.css',
         './assets/css/responsive-menu.css',
         './assets/css/lightbox.min.css',
         './assets/css/fontawesome-all.min.css',
         './assets/css/owl.carousel.min.css',
         './assets/css/aos.css'
-    ];
-    var JS_Files = [
+    ],
+    jsFiles: [
         './assets/js/jquery.js',
         './assets/js/bootstrap.min.js',
         './assets/js/responsive-menu.js',
@@ -32,21 +63,19 @@
         './assets/js/aos.js',
         './assets/js/owl.carousel.min.js',
         './assets/js/app.js'
-    ];
-	
-    var Production_CSS_Files = [
+    ],
+    productionCssFiles: [
         './dist/production/assets/css/bootstrap.min.css',
         './dist/production/assets/css/responsive-menu.css',
         './dist/production/assets/css/lightbox.min.css',
         './dist/production/assets/css/fontawesome-all.min.css',
         './dist/production/assets/css/owl.carousel.min.css',
         './dist/production/assets/css/aos.css',
-        './dist/production/assets/css/style.css',
-    ];	
-	
-    var Production_JS_Files = [
+        './dist/production/assets/css/style.css'
+    ],
+    productionJsFiles: [
         './dist/production/assets/js/jquery.js',
-		'./dist/production/assets/js/owl.carousel.min.js',
+        './dist/production/assets/js/owl.carousel.min.js',
         './dist/production/assets/js/bootstrap.min.js',
         './dist/production/assets/js/responsive-menu.js',
         './dist/production/assets/js/jquery.scrollUp.min.js',
@@ -55,228 +84,209 @@
         './dist/production/assets/js/isotope.pkgd.min.js',
         './dist/production/assets/js/aos.js',
         './dist/production/assets/js/app.js'
-    ];	
-/*
-=============================
-	Include Gulp & Plugins
-=============================
-*/
-	var gulp 			= require('gulp'),
-		sass 			= require('gulp-sass'),
-		cleanCSS 		= require('gulp-clean-css'),
-		autoprefixer 	= require('gulp-autoprefixer'),
-		concat 			= require('gulp-concat'),
-		rename 			= require('gulp-rename'),
-		uglify 			= require('gulp-uglify'),
-		terser 			= require('gulp-terser'),
-		jshint 			= require('gulp-jshint'),
-		plumber			= require('gulp-plumber'),
-		c 				= require('ansi-colors'),
-		replace 		= require('gulp-replace'),
-		size 			= require('gulp-size'),
-		zip 			= require('gulp-zip'),
-		del 			= require('del'),
-		gulpCopy 		= require('gulp-copy'),
-		runSequence 	= require('run-sequence'),
-		inject 			= require('gulp-inject'),
-		fs 				= require('fs');
+    ]
+};
 
-		sass.compiler = require('node-sass');
-			
-    var onError = function(err) {
-		console.log('An error occurred:', c.red(err.message));
-        this.emit('end');
-    };
-	gulp.task('t', function(){
-  gulp.src(['file.txt'])
-    .pipe(replace('bar', 'foo'))
-    .pipe(gulp.dest('build/'));
+// Error handler
+const onError = function(err) {
+    console.error('An error occurred:', err.message);
+    this.emit('end');
+};
+
+// Clean tasks
+task('clean', () => del(['dist/**']));
+
+task('clean-production', () => del(config.paths.dist.root, { force: true }));
+
+// Copy tasks
+task('copy-css', () => {
+    return src(config.cssFiles)
+        .pipe(gulpCopy(config.paths.dist.css, { prefix: 1 }))
+        .pipe(size());
 });
-    gulp.task('clean-production', function() {
-        return del('dist/production/**', {
-            force: true
-        });
-    });
-    gulp.task('copy_css_files', function(done) {
-        return gulp.src(CSS_Files)
-            .pipe(gulp.dest('./dist/production/assets/css'))
-            .pipe(size())
 
-        done();
-    });
-    gulp.task('copy_js_files', function(done) {
-        return gulp.src(JS_Files)
-            .pipe(gulp.dest('./dist/production/assets/js'))
-            .pipe(size())
+task('copy-js', () => {
+    return src(config.jsFiles)
+        .pipe(gulpCopy(config.paths.dist.js, { prefix: 1 }))
+        .pipe(size());
+});
 
-        done();
-    });
-	
-    gulp.task('copy_all_files', function(done) {
-        return gulp.src([
-                './**/*',
-                '!.editorconfig',
-                '!.jshintignore',
-                '!.jshintrc',
-                '!bower.json',
-                '!gulpfile.js',
-                '!package.json',
-                '!package-lock.json',
-                '!.gitattributes',
-                '!gitignore',
-                '!README.md',
-                '!.gitignore',
-                '!./node_modules/**',
-                '!./bower_components/**',
-                '!./dist/**',
-                '!./git/**'
-            ])
-            .pipe(gulp.dest('./dist/production'))
-            .pipe(size())
-        done();
-    });
+task('copy-all', () => {
+    return src([
+        './**/*',
+        '!**/node_modules/**',
+        '!**/dist/**',
+        '!**/.git/**',
+        '!**/.DS_Store',
+        '!.editorconfig',
+        '!.jshintignore',
+        '!.jshintrc',
+        '!gulpfile.js',
+        '!package.json',
+        '!package-lock.json',
+        '!README.md',
+        '!.gitignore'
+    ])
+    .pipe(gulpCopy(config.paths.dist.root))
+    .pipe(size());
+});
 
-    gulp.task('inject_code_html', function(cb) {
-        return gulp.src('./dist/production/*.html') //file with tags for injection
-            .pipe(inject(gulp.src(Production_JS_Files), {
-                starttag: '<!-- gulp:{{ext}} -->',
-                endtag: '<!-- endgulp -->',
-                relative: true
-            }))
-            .pipe(gulp.dest('./dist/production')); //where index.html will be saved. Same dir for overwrite old one
-    })
-    gulp.task('inject_code_html_2', function(cb) {
-        return gulp.src('./dist/production/*.html') //file with tags for injection
-            .pipe(inject(gulp.src(Production_CSS_Files), {
-                starttag: '<!-- gulp:{{ext}} -->',
-                endtag: '<!-- endgulp -->',
-                relative: true
-            }))
-            .pipe(gulp.dest('./dist/production')); //where index.html will be saved. Same dir for overwrite old one
-    })
+// Sass compilation
+task('sass', () => {
+    const sassCompiler = gulpSass(sass);
+    return src(config.paths.src.scssMain)
+        .pipe(plumber({ errorHandler: onError }))
+        .pipe(sassCompiler().on('error', sassCompiler.logError))
+        .pipe(autoprefixer({
+            cascade: false,
+            overrideBrowserslist: ['last 2 versions', '> 1%', 'not dead']
+        }))
+        .pipe(dest(config.paths.src.css))
+        .pipe(rename({ suffix: '.min' }))
+        .pipe(cleanCSS({
+            level: 2,
+            rebase: false
+        }))
+        .pipe(dest(config.paths.src.css))
+        .pipe(size());
+});
 
-    gulp.task('remove_extra_code', function() {
-        return gulp.src('./dist/production/*.html')
-            .pipe(replace('<link rel="stylesheet" href="assets/css/app.min.css">', ''))
-            .pipe(replace('<script src="assets/js/build.min.js"></script>', ''))
-            .pipe(gulp.dest('./dist/production'))
-    });
+// CSS tasks
+task('vendor-css', () => {
+    return src(config.cssFiles)
+        .pipe(concat('vendors.css'))
+        .pipe(rename({ suffix: '.min' }))
+        .pipe(cleanCSS({
+            level: 2,
+            rebase: false
+        }))
+        .pipe(dest(config.paths.src.css))
+        .pipe(size());
+});
 
- 
-	
-    gulp.task('production-zip', function(done) {
-        gulp.src([
-                './dist/production/**/*',
+task('app-css', () => {
+    return src(['./assets/css/vendors.min.css', './assets/css/style.min.css'])
+        .pipe(concat('app.css'))
+        .pipe(cleanCSS({
+            level: 2,
+            rebase: false
+        }))
+        .pipe(rename({ suffix: '.min' }))
+        .pipe(dest(config.paths.src.css))
+        .pipe(size());
+});
 
-            ])
-            .pipe(zip('production-' + File_Name))
-            .pipe(gulp.dest('./dist/'))
-            .pipe(size())
-        done();
-    });
+// JS tasks
+task('js', () => {
+    return src(config.jsFiles)
+        .pipe(jshint())
+        .pipe(jshint.reporter('jshint-stylish'))
+        .pipe(concat('build.js'))
+        .pipe(rename({ suffix: '.min' }))
+        .pipe(terser())
+        .pipe(dest(config.paths.src.js))
+        .pipe(size());
+});
 
-    gulp.task('sass', function(done) {
-        return gulp.src('./assets/scss/*.scss')
-            .pipe(plumber({
-                errorHandler: onError
-            }))
-            .pipe(sass())
-            .pipe(autoprefixer())
-            .pipe(gulp.dest('./assets/css'))
-            .pipe(rename({
-                suffix: '.min'
-            }))
-            .pipe(cleanCSS())
-            .pipe(gulp.dest('./assets/css'))
-            .pipe(size())
-        done();
-    });
+// Injection tasks
+task('inject-js', () => {
+    return src(path.join(config.paths.dist.root, '*.html'))
+        .pipe(inject(src(config.productionJsFiles, { read: false }), {
+            starttag: '<!-- gulp:{{ext}} -->',
+            endtag: '<!-- endgulp -->',
+            relative: true
+        }))
+        .pipe(dest(config.paths.dist.root));
+});
 
+task('inject-css', () => {
+    return src(path.join(config.paths.dist.root, '*.html'))
+        .pipe(inject(src(config.productionCssFiles, { read: false }), {
+            starttag: '<!-- gulp:{{ext}} -->',
+            endtag: '<!-- endgulp -->',
+            relative: true
+        }))
+        .pipe(dest(config.paths.dist.root));
+});
 
-    gulp.task('vendor_css', function(done) {
-        return gulp.src(CSS_Files)
-            .pipe(concat('vendors.css'))
-            .pipe(rename({
-                suffix: '.min'
-            }))
-            .pipe(cleanCSS())
-            .pipe(gulp.dest('./assets/css'))
-            .pipe(size())
-        done();
-    });
+task('remove-extra-code', () => {
+    return src(path.join(config.paths.dist.root, '*.html'))
+        .pipe(replace('<link rel="stylesheet" href="assets/css/app.min.css">', ''))
+        .pipe(replace('<script src="assets/js/build.min.js"></script>', ''))
+        .pipe(dest(config.paths.dist.root));
+});
 
-    gulp.task('js', function(done) {
-        return gulp.src(JS_Files)
+// Zip tasks
+task('zip-production', () => {
+    return src(path.join(config.paths.dist.root, '**/*'))
+        .pipe(zip(`production-${config.fileName}`))
+        .pipe(dest('./dist'))
+        .pipe(size());
+});
 
-            .pipe(jshint())
-            .pipe(jshint.reporter('jshint-stylish'))
-            .pipe(concat('build.js'))
-            .pipe(rename({
-                suffix: '.min'
-            }))
-            .pipe(terser())
-            .pipe(gulp.dest('./assets/js'))
-            .pipe(size())
-        done();
-    });
+task('zip-dev', () => {
+    return src([
+        './**/*',
+        '.editorconfig',
+        '.jshintignore',
+        '.jshintrc',
+        '!.gitattributes',
+        '!README.md',
+        '!.gitignore',
+        '!**/node_modules/**',
+        '!**/dist/**',
+        '!**/.git/**'
+    ])
+    .pipe(zip(`dev-${config.fileName}`))
+    .pipe(dest('dist'))
+    .pipe(size());
+});
 
-
-    gulp.task('app_css', function(done) {
-        return gulp.src(['./assets/css/vendors.min.css', './assets/css/style.min.css'])
-            .pipe(concat('app.css'))
-            .pipe(cleanCSS())
-            .pipe(rename({
-                suffix: '.min'
-            }))
-            .pipe(gulp.dest('./assets/css'))
-            .pipe(size())
-        done();
-    });
-    gulp.task('zip', function(done) {
-        gulp.src([
-                './**/*',
-                '.editorconfig',
-                '.jshintignore',
-                '.jshintrc',
-                '!.gitattributes',
-                '!README.md',
-                '!.gitignore',
-                '!./node_modules/**',
-                '!./bower_components/**',
-                '!./dist/**',
-                '!./git/**'
-            ])
-			.pipe(zip('dev-' + File_Name))
-            .pipe(gulp.dest('dist'))
-            .pipe(size())
-        done();
+// Browser Sync task
+task('serve', () => {
+    browserSync.init({
+        server: {
+            baseDir: './',
+            index: 'index.html'
+        },
+        port: 3000,
+        open: true,
+        notify: true,
+        browser: 'default'
     });
 
-    gulp.task('watch', function() {
-        gulp.watch('assets/scss/**/*.scss', gulp.series('build_css'));
-        gulp.watch(['./assets/js/app.js'], gulp.series('js'));
-    });
+    // Watch SCSS files
+    watch(config.paths.src.scss, series('sass')).on('change', browserSync.reload);
+    
+    // Watch JS files
+    watch(['./assets/js/**/*.js', '!./assets/js/**/*.min.js'], series('js')).on('change', browserSync.reload);
+    
+    // Watch HTML files
+    watch('./*.html').on('change', browserSync.reload);
+});
 
-    gulp.task(
-        'build_css',
-        gulp.series('sass', 'vendor_css', 'app_css')
-    );
+// Watch task (without server)
+task('watch', () => {
+    watch(config.paths.src.scss, series('build-css'));
+    watch(['./assets/js/app.js'], series('js'));
+});
 
-    gulp.task(
-        'build',
-        gulp.series('build_css', 'js')
-    );
+// Build tasks
+task('build-css', series('sass', 'vendor-css', 'app-css'));
 
-    gulp.task(
-        'production',
-        gulp.series('clean-production', 'copy_all_files', 'copy_css_files', 'copy_js_files', 'inject_code_html', 'inject_code_html_2', 'remove_extra_code', 'production-zip', 'zip')
-    );
+task('build', series('build-css', 'js'));
 
- 
+task('production', series(
+    'clean-production',
+    'copy-all',
+    'copy-css',
+    'copy-js',
+    'inject-js',
+    'inject-css',
+    'remove-extra-code',
+    'zip-production',
+    'zip-dev'
+));
 
-    gulp.task(
-        'default',
-        gulp.series('build', 'watch')
-    );
-
-})();
+// Default task
+task('default', series('build', 'watch'));

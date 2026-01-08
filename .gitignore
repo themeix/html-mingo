@@ -3,6 +3,8 @@
 # install scripts
 init_wp
 
+/dist
+
 # editor
 /nbproject/private/
 /nbproject/

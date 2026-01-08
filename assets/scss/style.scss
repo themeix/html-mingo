@@ -23,11 +23,12 @@ TABLE INDEX
 
 =========================== */
 
-@import "./base/variable";
-@import "./base/fonts";
-@import "./base/prefix";
-@import "./base/media_query";
-@import "./base/typography";
+@use "sass:color";
+@use "./base/variable" as *;
+@use "./base/fonts";
+@use "./base/prefix" as *;
+@use "./base/media_query" as *;
+@use "./base/typography" as *;
 
 /* ============================================== 
 
@@ -896,7 +897,7 @@ blockquote {
 		position: absolute;
 		top: 0px;
 		left: 0;
-		color: darken($grey-bg, 5%);
+		color: color.adjust($grey-bg, $lightness: -5%);
 		font-size: 40px;
 	}
 	p {

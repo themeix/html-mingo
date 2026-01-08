@@ -1,11 +1,12 @@
 /** * ============================ * 5.0 Typography * ============================ */
+@use "./variable" as *;
  body{
      font-size:$primary-font-size;
      color:$primary-color;
      font-family:$font-family;
      font-weight:$font-regular;
 	 line-height:$line-height;
-}
+ }
 
 
 
