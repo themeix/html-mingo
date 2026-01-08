@@ -39,11 +39,11 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-9">
-                    <div class="themeix-logo float-left">
+                    <div class="themeix-logo float-start">
                         <a class="themeix-brand" href="index.html"><img src="assets/images/logo.png" alt="Header Logo"></a>
                     </div>
                     <div class="header-container highlight">
-                        <nav class="themeix-menu float-left">
+                        <nav class="themeix-menu float-start">
                             <ul id="navigation-menu" class="slimmenu">
                                 <li class="has-submenu">
                                     <a href="index.html">Home</a>
@@ -135,7 +135,7 @@
 
                     <div class="controls">
 
-                        <div class="row">
+                    <div class="row mb-4">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="form_name">Firstname *</label>
@@ -151,7 +151,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="row mb-4">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="form_email">Email *</label>
@@ -259,7 +259,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="mingo-footer-widget">
-                                <div class="mingo-footer-widget float-md-right">
+                                <div class="mingo-footer-widget float-md-end">
                                     <div class="mingo-widget-details">
                                         <div class="mingo-populer-post">
                                             <div class="mingo-p-thumb">
@@ -385,7 +385,7 @@ $(function () {
                     var messageAlert = 'alert-' + data.type;
                     var messageText = data.message;
 
-                    var alertBox = '<div class="alert ' + messageAlert + ' alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>' + messageText + '</div>';
+                    var alertBox = '<div class="alert ' + messageAlert + ' alert-dismissable"><button type="button" class="close" data-bs-dismiss="alert" aria-hidden="true">&times;</button>' + messageText + '</div>';
                     if (messageAlert && messageText) {
                         $('#contact-form').find('.messages').html(alertBox);
                         $('#contact-form')[0].reset();

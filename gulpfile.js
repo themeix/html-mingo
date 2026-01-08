@@ -54,7 +54,7 @@ const config = {
     ],
     jsFiles: [
         './assets/js/jquery.js',
-        './assets/js/bootstrap.min.js',
+        './assets/js/bootstrap.bundle.min.js',
         './assets/js/responsive-menu.js',
         './assets/js/jquery.scrollUp.min.js',
         './assets/js/lightbox.min.js',
@@ -75,8 +75,8 @@ const config = {
     ],
     productionJsFiles: [
         './dist/production/assets/js/jquery.js',
+        './dist/production/assets/js/bootstrap.bundle.min.js',
         './dist/production/assets/js/owl.carousel.min.js',
-        './dist/production/assets/js/bootstrap.min.js',
         './dist/production/assets/js/responsive-menu.js',
         './dist/production/assets/js/jquery.scrollUp.min.js',
         './dist/production/assets/js/lightbox.min.js',

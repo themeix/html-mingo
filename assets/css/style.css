@@ -270,6 +270,7 @@ h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
 
 a {
   color: #DC3545;
+  text-decoration: none;
   transition: all 0.2s;
 }
 a:hover {
@@ -755,6 +756,18 @@ input:focus {
   border: 1px solid #ddd;
   background-color: transparent;
   width: 100%;
+}
+
+.comment-form label,
+.mingo-form label {
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* General rule for all form labels */
+form label {
+  margin-bottom: 0.5rem;
+  display: block;
 }
 
 textarea {
