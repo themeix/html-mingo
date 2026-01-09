@@ -1,0 +1,21 @@
+// ============================================
+// 404 Error Page
+// ============================================
+
+@use "../abstracts/mixins" as *;
+
+.error-area {
+  min-height: 100vh;
+}
+
+.m-error-text {
+  img {
+    max-width: 380px;
+    width: 100%;
+    
+    @include mobile {
+      max-width: 300px;
+      width: 100%;
+    }
+  }
+}

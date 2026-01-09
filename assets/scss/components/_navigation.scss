@@ -1,0 +1,292 @@
+// ============================================
+// Navigation Components
+// ============================================
+
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Header
+.themeix-header {
+  padding: 15px 0;
+  
+  .container {
+    position: relative;
+  }
+}
+
+.themeix-header .col-md-7 {
+  position: inherit !important;
+}
+
+// Logo
+.themeix-logo {
+  padding-right: 30px;
+  
+  img {
+    max-height: 50px;
+  }
+  
+  a {
+    display: block;
+  }
+  
+  @include desktop {
+    z-index: 5;
+  }
+  
+  @include tablet {
+    z-index: 5;
+  }
+}
+
+// Collapse button
+.collapse-button {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  z-index: 10;
+}
+
+// Navigation menu
+.themeix-menu {
+  ul#navigation-menu {
+    @include desktop {
+      position: absolute;
+      left: 0;
+      right: 0;
+    }
+  }
+}
+
+// Slim menu
+ul.slimmenu {
+  width: 100%;
+  list-style-type: none;
+  float: left;
+  
+  .menu-collapser {
+    @include desktop {
+      position: absolute;
+      right: 0;
+      z-index: 9;
+      top: 0;
+    }
+    
+    @include mobile {
+      position: absolute;
+      z-index: 9;
+      right: 15px;
+      top: 0;
+    }
+  }
+  
+  @include desktop {
+    position: absolute;
+    left: 0;
+    z-index: 9;
+    top: 50px;
+    background: $white-color;
+    width: 100%;
+  }
+  
+  @include tablet {
+    position: absolute;
+    z-index: 9;
+    top: 50px;
+    background: $white-color;
+    left: 0;
+    width: 100%;
+  }
+  
+  li {
+    background-color: transparent !important;
+    border: 0;
+    position: relative;
+    
+    a {
+      font-size: $primary-font-size;
+      font-weight: $font-semi !important;
+      font-family: $heading-font;
+      padding: 7px 20px 7px 20px;
+      display: block;
+      position: relative;
+      color: $dark-color !important;
+      
+      @include desktop {
+        padding: 15px;
+      }
+      
+      @include tablet {
+        padding: 15px;
+      }
+      
+      &:hover {
+        color: $highlight-color !important;
+      }
+    }
+    
+    @include tablet {
+      text-align: left;
+    }
+    
+    &:hover .sub-toggle i::before {
+      color: $white-color;
+    }
+  }
+}
+
+// Submenu
+ul.slimmenu li > ul {
+  left: 0;
+  top: 143%;
+}
+
+.has-submenu ul > li {
+  position: relative;
+  
+  &::before {
+    position: absolute;
+    top: -5px;
+    left: 45px;
+    width: 10px;
+    height: 10px;
+    content: '';
+    background: $white-color;
+    transform: rotate(-45deg);
+  }
+}
+
+.has-submenu ul li {
+  transition: all 0.4s ease;
+  background: #fff !important;
+  width: 100% !important;
+  transition: all 0.1s linear;
+  position: relative;
+  
+  &:hover a {
+    transition: all 0.2s linear;
+  }
+  
+  a {
+    padding: 8px 15px !important;
+    font-weight: $font-regular !important;
+    text-align: left;
+    display: block;
+    color: $primary-color !important;
+    color: #fff;
+    
+    &:hover {
+      background: #fff !important;
+    }
+  }
+  
+  &:hover {
+    background: $white-color;
+    transition: all 0.4s ease;
+  }
+  
+  a:hover {
+    transition: all 0.4s ease;
+  }
+  
+  @include mobile {
+    width: 100% !important;
+  }
+}
+
+ul.slimmenu li > ul,
+ul.has-submenu li > ul > li ul {
+  width: 180px;
+  box-shadow: 0px 1px 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.has-submenu > a {
+  color: $white-color !important;
+}
+
+// Submenu toggle
+ul.slimmenu li .sub-toggle {
+  background-color: transparent !important;
+  width: 20px;
+  
+  @include desktop {
+    color: $primary-color;
+    margin-right: 15px;
+    margin-top: 5px;
+  }
+  
+  @include tablet {
+    color: $primary-color;
+    margin-right: 15px;
+    margin-top: 5px;
+  }
+  
+  i {
+    font-size: 18px;
+    color: transparent;
+    position: relative;
+    top: -10px;
+    left: 0;
+    
+    &::before {
+      content: '\f107';
+      font-family: 'FontAwesome';
+      color: $primary-color !important;
+      font-size: $small-font;
+      font-style: normal;
+      position: absolute;
+      top: 0;
+    }
+  }
+  
+  i::before {
+    @include desktop {
+      color: $primary-color !important;
+    }
+    
+    @include tablet {
+      color: $primary-color !important;
+    }
+  }
+}
+
+.has-submenu ul {
+  background: $white-color;
+  
+  @include desktop {
+    width: 100% !important;
+    display: block;
+  }
+  
+  @include tablet {
+    width: 100% !important;
+    display: block;
+  }
+  
+  @include mobile {
+    width: 100% !important;
+    display: block;
+  }
+}
+
+ul.slimmenu.collapsed li a {
+  @include desktop {
+    text-align: left;
+  }
+}
+
+.has-submenu ul > li::before {
+  background: none !important;
+}
+
+.menu-collapser {
+  position: absolute;
+  right: 10px;
+}
+
+// Page header
+.page-header {
+  p {
+    margin-bottom: 0;
+  }
+}

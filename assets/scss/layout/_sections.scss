@@ -1,0 +1,119 @@
+// ============================================
+// Section Layouts
+// ============================================
+
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+@use "../abstracts/placeholders" as *;
+
+// Banner wrapper
+.banner-wrapper {
+  .owl-nav {
+    text-align: center;
+    font-size: 30px;
+    
+    button span {
+      padding: 0 20px;
+      background: #dc3545;
+      color: white;
+      display: inherit;
+      margin: 10px 5px;
+    }
+  }
+}
+
+// Banner content
+.banner-content {
+  padding: 100px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  margin-top: 40px;
+  
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.78);
+  }
+  
+  .content {
+    position: relative;
+    z-index: 10;
+    color: #fff;
+    
+    p {
+      display: inherit;
+      margin-bottom: 30px;
+      font-size: 16px;
+      font-weight: 1;
+    }
+    
+    h1.big-font2 {
+      margin-top: 25px;
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+    
+    a {
+      color: #fff;
+    }
+    
+    a.post-btn {
+      padding: 8px 15px;
+      background-color: #fff;
+      color: #dc3545;
+      position: inherit;
+      margin-bottom: 17px;
+      transition: 0.3s;
+    }
+  }
+}
+
+// Top slider
+.top-slider {
+  .owl-nav {
+    position: absolute;
+    top: calc(50% - 30px);
+    width: 100%;
+    
+    button {
+      &.owl-prev {
+        @extend %owl-nav-button;
+        left: -15px;
+        float: left;
+        position: absolute;
+        opacity: 0;
+      }
+      
+      &.owl-next {
+        @extend %owl-nav-button;
+        right: -15px;
+        float: right;
+        position: absolute;
+        opacity: 0;
+      }
+    }
+  }
+  
+  &:hover .owl-nav button {
+    &.owl-prev {
+      opacity: 1;
+      transition: $transition-base;
+    }
+    
+    &.owl-next {
+      opacity: 1;
+      transition: $transition-base;
+    }
+  }
+}
+
+.owl-dots {
+  position: absolute;
+  top: 0;
+}

@@ -1,0 +1,67 @@
+// ============================================
+// Functions
+// ============================================
+
+// Convert px to em
+@function px-to-em($px, $base: 16px) {
+  @return ($px / $base) * 1em;
+}
+
+// Convert px to rem
+@function px-to-rem($px, $base: 16px) {
+  @return ($px / $base) * 1rem;
+}
+
+// Strip units
+@function strip-unit($number) {
+  @if type-of($number) == 'number' and not unitless($number) {
+    @return $number / ($number * 0 + 1);
+  }
+  @return $number;
+}
+
+// Calculate fluid typography
+@function fluid-type($min-vw, $max-vw, $min-font-size, $max-font-size) {
+  $v1: 5.71428571vw;
+  $v2: 0.5rem;
+  $u1: unit($min-vw);
+  $u2: unit($max-vw);
+  $u3: unit($min-font-size);
+  $u4: unit($max-font-size);
+
+  @if $u1 == $u2 and $u3 == $u4 and $u1 == $u3 {
+    @return calc(
+      #{$min-font-size} + #{strip-unit($max-font-size - $min-font-size)} *
+        (
+          (100vw - #{$min-vw}) / #{strip-unit($max-vw - $min-vw)}
+        )
+    );
+  }
+
+  @return "Error: Check the units.";
+}
+
+// Get color with adjusted lightness
+@function adjust-color-lightness($color, $amount) {
+  @return color.adjust($color, $lightness: $amount);
+}
+
+// Get color with adjusted saturation
+@function adjust-color-saturation($color, $amount) {
+  @return color.adjust($color, $saturation: $amount);
+}
+
+// Fade color
+@function fade($color, $amount) {
+  @return color.adjust($color, $alpha: -$amount);
+}
+
+// Tint color
+@function tint($color, $amount) {
+  @return mix($white-color, $color, $amount);
+}
+
+// Shade color
+@function shade($color, $amount) {
+  @return mix($dark-color, $color, $amount);
+}

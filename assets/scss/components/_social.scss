@@ -1,0 +1,44 @@
+// ============================================
+// Social Components
+// ============================================
+
+@use "../abstracts/variables" as *;
+
+// Social icon
+.social-icon {
+  ul {
+    margin: 0;
+    margin-top: 15px;
+  }
+}
+
+// Social meta
+.social-meta {
+  ul {
+    margin: 0;
+  }
+  
+  li {
+    a {
+      color: $primary-color;
+      
+      &:hover {
+        color: $highlight-color;
+      }
+    }
+  }
+}
+
+// Meta info list
+ul.meta-info.list-inline {
+  li {
+    a {
+      margin-right: 5px;
+    }
+    
+    .fa {
+      margin-right: 8px;
+      font-size: 15px;
+    }
+  }
+}

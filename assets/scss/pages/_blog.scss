@@ -1,0 +1,300 @@
+// ============================================
+// Blog Pages
+// ============================================
+
+@use "sass:color";
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Blog thumbnail
+.mingo-blog-thumb {
+  img {
+    width: 100%;
+    max-height: 80vh;
+    object-fit: cover;
+  }
+}
+
+.middle-thumb img,
+.m-small-img img {
+  width: 100%;
+}
+
+// Post entry content
+.post-entry-content {
+  background-color: $bg-color1;
+  border: 1px solid #dce0ef;
+  padding: 30px;
+  
+  .mingo-blog-title {
+    border-bottom: 1px solid #ddd;
+    
+    h1 {
+      font-weight: $font-bold;
+    }
+  }
+  
+  .mingo-tag {
+    p {
+      font-size: $small-font;
+      display: inline-block;
+      font-weight: $font-regular;
+      padding-right: 15px;
+      margin: 0;
+      
+      a {
+        color: $highlight-color;
+        
+        &:hover {
+          color: $dark-color;
+        }
+      }
+      
+      i {
+        padding-right: 10px;
+      }
+    }
+  }
+  
+  .lagre-font {
+    p {
+      font-size: $h5-font-size;
+      line-height: $line-height2;
+      
+      &:first-letter {
+        font-size: $h1-font-size;
+        color: $highlight-color;
+      }
+    }
+  }
+}
+
+// Fluid image
+.fluid-image {
+  img {
+    background-size: cover;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    height: auto;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background-position: center center;
+  }
+}
+
+// Image gallery
+.image-gallery {
+  .gallery-img {
+    margin-bottom: 30px;
+    
+    img {
+      width: 100%;
+    }
+  }
+}
+
+// Tags social meta
+.tags-social-meta {
+  background-color: $bg-color1;
+  padding: 15px;
+  border: 1px solid #dce0ef;
+  
+  .tags {
+    .display-all-tags {
+      @include tablet {
+        display: none;
+      }
+      
+      @include mobile {
+        display: none;
+      }
+      
+      li {
+        span {
+          // Empty for now
+        }
+        
+        &:last-child {
+          span.tag-sep {
+            display: none;
+          }
+        }
+      }
+    }
+    
+    ul {
+      margin: 0;
+    }
+  }
+}
+
+// Author bio details
+.author-bio-details {
+  text-align: center;
+  width: 100%;
+  
+  .author-pic {
+    img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+  
+  span {
+    display: block;
+  }
+  
+  .a-title {
+    a {
+      color: $dark-color;
+      
+      &:hover {
+        color: $highlight-color;
+      }
+    }
+  }
+}
+
+// Comments details
+.comments-details {
+  display: table;
+  width: 100%;
+}
+
+.author-image {
+  img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 25px;
+    float: left;
+  }
+}
+
+.comment-text {
+  float: left;
+  width: calc(100% - 85px);
+}
+
+.c-title {
+  p {
+    display: inline-block;
+    margin: 0;
+    
+    a {
+      font-weight: $font-semi;
+      color: $dark-color;
+      
+      &:hover {
+        color: $highlight-color;
+      }
+    }
+    
+    span {
+      font-size: $small-font;
+    }
+  }
+}
+
+.reply-btn {
+  @include mobile {
+    float: none !important;
+    margin-left: 10px !important;
+  }
+  
+  a {
+    font-weight: $font-semi !important;
+    text-transform: uppercase;
+    font-size: $small-font;
+    color: $primary-color;
+  }
+}
+
+.reply-comment {
+  @include mobile {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+  }
+}
+
+// Blockquote
+blockquote {
+  position: relative;
+  font-size: $h5-font-size;
+  
+  &::before {
+    font-family: 'FontAwesome';
+    content: '\f10d';
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: color.adjust($grey-bg, $lightness: -5%);
+    font-size: 40px;
+  }
+  
+  p {
+    z-index: 1;
+    padding: 25px 0 0 15px;
+    position: relative;
+    color: $dark-color;
+  }
+}
+
+// Post categories
+.post-categories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-categories a {
+  padding: 10px 0;
+  display: block;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.post-categories li:last-child a {
+  border: none;
+}
+
+// Tags cloud
+.tags-cloud {
+  li {
+    a {
+      background: #e6ecf0;
+      padding: 10px 15px;
+      display: inline-block;
+      margin-bottom: 10px;
+      color: #333;
+      border: 1px solid #ddd;
+    }
+  }
+}
+
+// Post style 1
+.themeix-post-style-1 {
+  .post-thumb {
+    float: left;
+    
+    img {
+      max-width: 65px;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+  }
+  
+  .single-post-widget {
+    float: left;
+    width: 100%;
+    padding-bottom: 10px;
+    
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+}

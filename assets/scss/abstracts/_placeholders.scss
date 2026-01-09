@@ -1,0 +1,183 @@
+// ============================================
+// Placeholders
+// ============================================
+
+@use "sass:color";
+@use "../abstracts/variables" as *;
+
+// Clearfix
+%clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+// List reset
+%list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Image cover
+%image-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Centered flex container
+%flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Absolute center
+%absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// Button base styles
+%button-base {
+  display: inline-block;
+  padding: 8px 40px;
+  border: none;
+  cursor: pointer;
+  font-weight: $font-semi;
+  transition: $transition-base;
+  
+  &:focus {
+    outline: 0;
+  }
+}
+
+// Card base styles
+%card-base {
+  background: $white-color;
+  border: 1px solid #dce0ef;
+  padding: 30px;
+  transition: $transition-base;
+}
+
+// Section spacing
+%section-padding {
+  padding-top: $section-100;
+  padding-bottom: $section-100;
+}
+
+// Owl carousel navigation buttons
+%owl-nav-button {
+  background: #dc3545;
+  padding: 0 !important;
+  font-size: 30px;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  line-height: 1;
+  text-align: center;
+}
+
+// Dotted border box
+%dotted-box {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    bottom: 10px;
+    border: 1px dotted #b3b3c3;
+  }
+}
+
+// Underline decoration
+%underline-decoration {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 55px;
+    height: 2px;
+    background: $dark-color;
+  }
+}
+
+// Hover lift effect
+%hover-lift {
+  transition: $transition-base;
+  
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+// Social icon link
+%social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: $transition-fast;
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+// Tag style
+%tag {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: $border-radius-pill;
+  font-size: $small-font;
+  font-weight: $font-regular;
+  transition: $transition-fast;
+}
+
+// Meta info
+%meta-info {
+  display: inline-block;
+  font-size: $small-font;
+  color: $grey-color;
+  margin: 0;
+  padding-right: 15px;
+  
+  i {
+    padding-right: 8px;
+  }
+  
+  a {
+    color: $grey-color;
+    transition: $transition-fast;
+    
+    &:hover {
+      color: $highlight-color;
+    }
+  }
+}
+
+// Form input base
+%form-input {
+  width: 100%;
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  background-color: transparent;
+  transition: $transition-fast;
+  
+  &:focus {
+    outline: 0;
+    border-color: $highlight-color;
+  }
+}

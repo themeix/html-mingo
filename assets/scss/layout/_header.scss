@@ -1,0 +1,15 @@
+// ============================================
+// Header Layout
+// ============================================
+
+.themeix-header {
+  padding: 15px 0;
+  
+  .container {
+    position: relative;
+  }
+}
+
+.themeix-header .col-md-7 {
+  position: inherit !important;
+}

@@ -1,0 +1,132 @@
+// ============================================
+// Author Pages
+// ============================================
+
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+@use "../abstracts/placeholders" as *;
+
+// Author bio
+.author-bio {
+  width: 100%;
+  background: $bg-color1;
+  border: 1px solid #dce0ef;
+  
+  @include tablet {
+    display: block !important;
+  }
+  
+  .mingo-author-img {
+    float: left;
+    width: 350px;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    @include tablet {
+      width: 100%;
+      float: none;
+    }
+  }
+  
+  .author-right-text {
+    float: left;
+    width: calc(100% - 375px);
+    padding: 30px;
+    
+    @include tablet {
+      width: 100%;
+      float: none;
+    }
+  }
+  
+  .social-icon {
+    ul {
+      margin: 0;
+      margin-top: 15px;
+    }
+  }
+  
+  .a-title {
+    h3 {
+      margin-bottom: 15px;
+      font-weight: $font-bold;
+    }
+    
+    span {
+      display: block;
+      font-size: $small-font;
+      font-weight: $font-regular;
+      color: $primary-color;
+      margin-top: 5px;
+    }
+  }
+}
+
+// Author feature
+.mingo-author-feature,
+.mingo-tags-feature {
+  position: relative;
+  background-repeat: no-repeat;
+  width: 100%;
+  background-position: center;
+  margin-bottom: $inner-30;
+  
+  img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    
+    @include desktop {
+      height: 300px;
+    }
+    
+    @include mobile {
+      height: auto;
+    }
+  }
+  
+  h4,
+  h5,
+  h3 {
+    margin: 0;
+  }
+}
+
+// Author name
+.author-name,
+.tags-name {
+  background: #ffffff;
+  display: inline-block;
+  position: absolute;
+  width: 230px;
+  text-align: center;
+  margin: 0 auto;
+  left: 50%;
+  bottom: 0;
+  padding: 20px 0;
+  transform: translate(-50%, -50%);
+  @include transition(all 0.2s ease-out);
+  
+  &:hover {
+    margin-bottom: -3px;
+    @include transition(all 0.2s ease-out);
+  }
+  
+  @include dotted-box;
+  
+  a {
+    position: relative;
+    font-weight: $font-semi;
+    color: $highlight-color;
+  }
+  
+  span {
+    display: block;
+    font-size: $small-font;
+    font-weight: $font-regular;
+  }
+}

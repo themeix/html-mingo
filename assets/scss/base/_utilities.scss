@@ -1,0 +1,169 @@
+// ============================================
+// Utility Classes
+// ============================================
+
+@use "../abstracts/variables" as *;
+
+// Background colors
+.white-bg {
+  background: $white-color;
+}
+
+.dark-bg {
+  background: $dark-color;
+}
+
+.grey-bg {
+  background: $grey-bg;
+}
+
+.main-content-area {
+  background: $grey-bg;
+}
+
+// Spacing utilities
+.my-30 {
+  margin: 30px 0;
+}
+
+.section-pt {
+  padding-top: $section-100;
+}
+
+.section-pb {
+  padding-bottom: $section-100;
+}
+
+.section-pb-30 {
+  padding-bottom: $inner-30;
+}
+
+.section-pb-40 {
+  padding-bottom: $inner-40;
+}
+
+.section-pb-60 {
+  padding-bottom: $inner-60;
+}
+
+.section-pt-60 {
+  padding-top: $inner-60;
+}
+
+.section-pt-40 {
+  padding-top: $inner-30;
+}
+
+.section-pb-70 {
+  padding-bottom: $inner-70;
+}
+
+.inner-pb-90 {
+  padding-bottom: $inner-90;
+}
+
+.inner-pt-30 {
+  padding-top: $inner-30;
+}
+
+// Text utilities
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-uppercase {
+  text-transform: uppercase;
+}
+
+.text-capitalize {
+  text-transform: capitalize;
+}
+
+.text-lowercase {
+  text-transform: lowercase;
+}
+
+// Display utilities
+.d-none {
+  display: none;
+}
+
+.d-block {
+  display: block;
+}
+
+.d-inline-block {
+  display: inline-block;
+}
+
+.d-flex {
+  display: flex;
+}
+
+// Position utilities
+.position-relative {
+  position: relative;
+}
+
+.position-absolute {
+  position: absolute;
+}
+
+.position-fixed {
+  position: fixed;
+}
+
+// Overflow utilities
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.main-area {
+  overflow: hidden;
+}
+
+// Width utilities
+.w-100 {
+  width: 100%;
+}
+
+// Border utilities
+.border-none {
+  border: none;
+}
+
+// Cursor utilities
+.cursor-pointer {
+  cursor: pointer;
+}
+
+// Icon backgrounds
+.image-icon {
+  background: $blue-color;
+}
+
+.video-icon {
+  background: $pink-color;
+  
+  &::before {
+    border-bottom: 5px solid $pink-color !important;
+    border-right: 5px solid transparent;
+  }
+}
+
+.share-icon {
+  background: $yellow-color;
+  
+  &::before {
+    border-bottom: 5px solid $yellow-color !important;
+    border-right: 5px solid transparent;
+  }
+}

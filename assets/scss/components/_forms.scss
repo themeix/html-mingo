@@ -1,0 +1,85 @@
+// ============================================
+// Form Components
+// ============================================
+
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Form control focus
+.form-control:focus {
+  outline: 0 !important;
+}
+
+// Form labels
+.comment-form label,
+.mingo-form label,
+form label {
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+// Form inputs
+.comment-form input[type='text'],
+.mingo-form input[type='text'] {
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  background-color: transparent;
+  width: 100%;
+}
+
+// Textarea
+textarea {
+  width: 100%;
+  border: 1px solid #ddd;
+  padding: 15px;
+  background-color: transparent !important;
+}
+
+// Form row padding
+.form-row > .col,
+.form-row > [class*='col-'] {
+  padding-right: 5px;
+  padding-left: 5px;
+}
+
+// Search form
+#search-form {
+  @include desktop {
+    display: none;
+  }
+  
+  @include tablet {
+    display: none;
+  }
+  
+  input[type='text'] {
+    border: 1px solid #e0dede;
+    border-radius: 30px;
+    padding: 6px 20px;
+    float: right;
+    position: relative;
+    background: $grey-bg;
+  }
+}
+
+#search-button {
+  position: absolute;
+  right: 27px;
+  background: transparent;
+  top: 6px;
+  
+  i {
+    color: $primary-color;
+  }
+}
+
+// Help block
+.help-block.with-errors {
+  color: #ff5050;
+  margin-top: 5px;
+}
+
+// Message
+.message {
+  margin: 25px;
+}

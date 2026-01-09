@@ -1,0 +1,161 @@
+// ============================================
+// Mixins
+// ============================================
+
+// Transition mixin
+@mixin transition($property: all, $duration: 0.3s, $timing: ease) {
+  transition: $property $duration $timing;
+}
+
+// Flexbox centering
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Absolute positioning
+@mixin absolute($top: null, $right: null, $bottom: null, $left: null) {
+  position: absolute;
+  @if $top { top: $top; }
+  @if $right { right: $right; }
+  @if $bottom { bottom: $bottom; }
+  @if $left { left: $left; }
+}
+
+// Fixed positioning
+@mixin fixed($top: null, $right: null, $bottom: null, $left: null) {
+  position: fixed;
+  @if $top { top: $top; }
+  @if $right { right: $right; }
+  @if $bottom { bottom: $bottom; }
+  @if $left { left: $left; }
+}
+
+// Border radius
+@mixin border-radius($radius: $border-radius-md) {
+  border-radius: $radius;
+}
+
+// Box shadow
+@mixin box-shadow($shadow: $box-shadow-sm) {
+  box-shadow: $shadow;
+}
+
+// Text overflow
+@mixin text-overflow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Clearfix
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+// Responsive breakpoints
+@mixin mobile {
+  @media (max-width: 767px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: 768px) and (max-width: 991px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: 992px) {
+    @content;
+  }
+}
+
+@mixin desktop-xl {
+  @media (min-width: 1200px) {
+    @content;
+  }
+}
+
+// Button styles
+@mixin button-variant($background, $color: $white-color, $border: $background) {
+  background-color: $background;
+  color: $color;
+  border: 2px solid $border;
+  
+  &:hover {
+    background-color: darken($background, 10%);
+    color: $color;
+    border-color: darken($background, 10%);
+  }
+  
+  &:focus {
+    outline: 0;
+  }
+}
+
+// Card hover effect
+@mixin card-hover {
+  transition: $transition-base;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $box-shadow-lg;
+  }
+}
+
+// Background overlay
+@mixin bg-overlay($color: rgba(0, 0, 0, 0.5), $z-index: 1) {
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: $color;
+    z-index: $z-index;
+  }
+}
+
+// Image cover
+@mixin image-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Dotted border box
+@mixin dotted-box($spacing: 10px, $border-color: #b3b3c3) {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: $spacing;
+    right: $spacing;
+    top: $spacing;
+    bottom: $spacing;
+    border: 1px dotted $border-color;
+  }
+}
+
+// Underline decoration
+@mixin underline-decoration($width: 55px, $height: 2px, $color: $dark-color) {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: $width;
+    height: $height;
+    background: $color;
+  }
+}

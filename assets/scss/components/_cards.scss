@@ -1,0 +1,132 @@
+// ============================================
+// Card Components
+// ============================================
+
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+@use "../abstracts/placeholders" as *;
+
+// Feature post card
+.mingo-feature-post-area {
+  .mingo-feature-post {
+    @extend %card-base;
+    margin-bottom: 30px;
+    @include transition(all 0.2s ease-out);
+    
+    &:hover {
+      margin-top: -3px;
+      box-shadow: 0 19px 23px #d3dce2;
+      @include transition(all 0.3s ease-out);
+    }
+    
+    img {
+      width: 100%;
+    }
+  }
+  
+  .mingo-post-title {
+    margin-bottom: 20px;
+    
+    h4 {
+      font-weight: $font-semi;
+      
+      a {
+        color: $dark-color;
+        white-space: normal;
+        word-break: break-word;
+        
+        &:hover {
+          color: $highlight-color;
+        }
+      }
+    }
+  }
+  
+  .mingo-tag {
+    margin-bottom: 10px;
+    
+    p {
+      display: inline-block;
+      color: $grey-color;
+      padding-right: 20px;
+      font-size: $small-font;
+      font-weight: $font-regular;
+      margin: 0;
+      
+      a {
+        color: $grey-color;
+        
+        &:hover {
+          color: $highlight-color;
+        }
+      }
+      
+      i {
+        padding-right: 10px;
+      }
+    }
+  }
+  
+  .mingo-icon {
+    float: right;
+    top: 15px;
+    position: absolute;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    display: block;
+    text-align: center;
+    
+    &::before {
+      width: 0;
+      height: 0;
+      border-bottom: 5px solid $blue-color;
+      border-right: 5px solid transparent;
+      position: absolute;
+      top: -5px;
+      z-index: 1;
+      right: 0;
+      content: '';
+    }
+    
+    i {
+      color: $white-color;
+    }
+  }
+}
+
+// White box
+.white-box {
+  background-color: $bg-color1;
+  padding: 30px;
+  border: 1px solid #dce0ef;
+}
+
+// Contact widget
+.mingo-contact-widget {
+  background: $white-color;
+  position: relative;
+  padding: 30px 15px;
+  margin-bottom: 30px;
+  
+  @include desktop {
+    margin-bottom: 30px;
+  }
+  
+  @include tablet {
+    margin-bottom: 30px;
+  }
+  
+  @include dotted-box;
+  
+  h3,
+  h4,
+  h5 {
+    margin-bottom: 15px;
+  }
+  
+  p {
+    margin: 0;
+  }
+}

@@ -1,0 +1,159 @@
+// ============================================
+// Footer Layout
+// ============================================
+
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+@use "../abstracts/placeholders" as *;
+
+.footer-area {
+  .inner-title {
+    @include tablet {
+      padding-bottom: 30px;
+    }
+    
+    @include mobile {
+      padding-bottom: 30px;
+    }
+    
+    position: relative;
+    
+    &::before {
+      position: absolute;
+      bottom: 45px;
+      left: 0;
+      width: 55px;
+      height: 2px;
+      background: $dark-color;
+      content: '';
+      z-index: 1;
+      
+      @include desktop {
+        bottom: 25px;
+      }
+      
+      @include tablet {
+        bottom: 25px;
+      }
+      
+      @include mobile {
+        bottom: 25px;
+      }
+    }
+    
+    @include desktop {
+      padding-bottom: 30px;
+    }
+  }
+  
+  .mingo-widget-link,
+  .mingo-tags {
+    a {
+      color: $dark-color;
+      
+      &:hover {
+        color: $highlight-color;
+      }
+    }
+  }
+  
+  .footer-border {
+    position: relative;
+    
+    &::before {
+      position: absolute;
+      top: 45px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #edecec;
+      content: '';
+    }
+    
+    @include desktop {
+      display: none;
+    }
+    
+    @include tablet {
+      display: none;
+    }
+  }
+  
+  .mingo-populer-post {
+    display: table;
+    width: 100%;
+    margin-bottom: $inner-30;
+    @include transition(all 0.2s linear);
+  }
+  
+  .mingo-post-title {
+    margin-bottom: 10px;
+    
+    h6 {
+      margin: 0;
+    }
+    
+    a {
+      color: $dark-color;
+      white-space: normal;
+      word-break: break-word;
+      
+      &:hover {
+        color: $highlight-color;
+      }
+    }
+  }
+  
+  .mingo-p-thumb {
+    float: left;
+    width: 100px;
+    margin-right: 25px;
+  }
+  
+  .mingo-meta {
+    float: left;
+    width: calc(100% - 125px);
+  }
+  
+  .mingo-tag {
+    p {
+      display: inline-block;
+      font-size: $small-font;
+      padding-right: 15px;
+      font-weight: $font-regular;
+      margin: 0;
+      color: $grey-color;
+      
+      a {
+        color: $grey-color;
+        
+        &:hover {
+          color: $highlight-color;
+        }
+      }
+      
+      i {
+        padding-right: 10px;
+      }
+    }
+  }
+  
+  .mingo-widget-link ul li,
+  .mingo-tags ul li {
+    margin-bottom: 10px;
+    @include transition(all 0.2s linear);
+  }
+  
+  .mingo-tags {
+    @include mobile {
+      margin-bottom: 40px;
+    }
+  }
+  
+  .mingo-footer-bottom {
+    p {
+      color: $dark-color;
+      margin: 0;
+    }
+  }
+}

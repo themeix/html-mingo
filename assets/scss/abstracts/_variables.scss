@@ -1,0 +1,81 @@
+// ============================================
+// Variables
+// ============================================
+
+// Colors
+$white-color: #ffffff;
+$dark-color: #222222;
+$grey-bg: #f8f9fa;
+$grey-color: #777777;
+$primary-color: #dc3545;
+$highlight-color: #dc3545;
+$blue-color: #007bff;
+$pink-color: #e83e8c;
+$yellow-color: #ffc107;
+$bg-color1: #ffffff;
+
+// Typography
+$heading-font: 'Poppins', sans-serif;
+$body-font: 'Poppins', sans-serif;
+
+// Font sizes
+$h1-font-size: 36px;
+$h2-font-size: 30px;
+$h3-font-size: 24px;
+$h4-font-size: 20px;
+$h5-font-size: 16px;
+$h6-font-size: 14px;
+$primary-font-size: 15px;
+$small-font: 13px;
+
+// Font weights
+$font-light: 300;
+$font-regular: 400;
+$font-semi: 500;
+$font-bold: 600;
+$font-bolder: 700;
+
+// Line heights
+$line-height1: 1.2;
+$line-height2: 1.8;
+
+// Spacing
+$section-100: 100px;
+$inner-30: 30px;
+$inner-40: 40px;
+$inner-60: 60px;
+$inner-70: 70px;
+$inner-90: 90px;
+
+// Transitions
+$transition-base: all 0.3s ease;
+$transition-fast: all 0.2s ease;
+$transition-slow: all 0.4s ease;
+
+// Border radius
+$border-radius-sm: 4px;
+$border-radius-md: 6px;
+$border-radius-lg: 8px;
+$border-radius-pill: 50px;
+
+// Box shadow
+$box-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+$box-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+$box-shadow-lg: 0 19px 23px rgba(211, 220, 226, 0.5);
+
+// Z-index layers
+$z-dropdown: 1000;
+$z-sticky: 1020;
+$z-fixed: 1030;
+$z-modal-backdrop: 1040;
+$z-modal: 1050;
+$z-popover: 1060;
+$z-tooltip: 1070;
+$z-preloader: 99999;
+
+// Breakpoints (for reference)
+$breakpoint-xs: 0;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
