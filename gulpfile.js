@@ -1,13 +1,15 @@
 /*!
  * Themeix Gulp Package (https://themeix.com/)
- * Copyright 2016-2019 themeix team
+ * Copyright 2016-2026 themeix team
  * Licensed under MIT
- * Available Main Task Command : production, build, zip
+ * Available Main Task Command: production, build, zip
+ * Refactored for industry standards and maintainability
  */
 
 'use strict';
 
 const { src, dest, task, watch, series, parallel } = require('gulp');
+const path = require('path');
 const sass = require('sass');
 const gulpSass = require('gulp-sass');
 const cleanCSS = require('gulp-clean-css');
@@ -17,16 +19,15 @@ const rename = require('gulp-rename');
 const terser = require('gulp-terser');
 const jshint = require('gulp-jshint');
 const plumber = require('gulp-plumber');
-const replace = require('gulp-replace');
 const size = require('gulp-size');
 const zip = require('gulp-zip');
 const del = require('del');
-const gulpCopy = require('gulp-copy');
-const inject = require('gulp-inject');
-const path = require('path');
 const browserSync = require('browser-sync').create();
 
-// Configuration
+// ============================================================================
+// CONFIGURATION
+// ============================================================================
+
 const config = {
     fileName: 'html-mingo.zip',
     paths: {
@@ -36,15 +37,21 @@ const config = {
             css: './assets/css',
             js: './assets/js',
             html: './*.html',
+            images: './assets/images/**/*',
+            fonts: './assets/fonts/**/*',
+            php: './*.php',
             dist: './dist/production'
         },
         dist: {
+            root: './dist/production',
             css: './dist/production/assets/css',
             js: './dist/production/assets/js',
-            root: './dist/production'
+            images: './dist/production/assets/images',
+            fonts: './dist/production/assets/fonts'
         }
     },
-    cssFiles: [
+    // Vendor CSS files (already minified)
+    vendorCss: [
         './assets/css/bootstrap.min.css',
         './assets/css/responsive-menu.css',
         './assets/css/lightbox.min.css',
@@ -52,7 +59,8 @@ const config = {
         './assets/css/owl.carousel.min.css',
         './assets/css/aos.css'
     ],
-    jsFiles: [
+    // Vendor JS files (already minified)
+    vendorJs: [
         './assets/js/jquery.js',
         './assets/js/bootstrap.bundle.min.js',
         './assets/js/responsive-menu.js',
@@ -61,85 +69,53 @@ const config = {
         './assets/js/fontawesome.min.js',
         './assets/js/isotope.pkgd.min.js',
         './assets/js/aos.js',
-        './assets/js/owl.carousel.min.js',
+        './assets/js/owl.carousel.min.js'
+    ],
+    // Custom JS files to bundle
+    customJs: [
         './assets/js/app.js'
     ],
-    productionCssFiles: [
-        './dist/production/assets/css/bootstrap.min.css',
-        './dist/production/assets/css/responsive-menu.css',
-        './dist/production/assets/css/lightbox.min.css',
-        './dist/production/assets/css/fontawesome-all.min.css',
-        './dist/production/assets/css/owl.carousel.min.css',
-        './dist/production/assets/css/aos.css',
-        './dist/production/assets/css/style.css'
-    ],
-    productionJsFiles: [
-        './dist/production/assets/js/jquery.js',
-        './dist/production/assets/js/bootstrap.bundle.min.js',
-        './dist/production/assets/js/owl.carousel.min.js',
-        './dist/production/assets/js/responsive-menu.js',
-        './dist/production/assets/js/jquery.scrollUp.min.js',
-        './dist/production/assets/js/lightbox.min.js',
-        './dist/production/assets/js/fontawesome.min.js',
-        './dist/production/assets/js/isotope.pkgd.min.js',
-        './dist/production/assets/js/aos.js',
-        './dist/production/assets/js/app.js'
+    // Browserslist for autoprefixer
+    browserslist: [
+        'last 2 versions',
+        '> 1%',
+        'not dead'
     ]
 };
 
-// Error handler
-const onError = function(err) {
-    console.error('An error occurred:', err.message);
+// ============================================================================
+// ERROR HANDLING
+// ============================================================================
+
+const onError = (err) => {
+    console.error('\x1b[31m%s\x1b[0m', `Error: ${err.message}`);
     this.emit('end');
 };
 
-// Clean tasks
+// ============================================================================
+// CLEAN TASKS
+// ============================================================================
+
 task('clean', () => del(['dist/**']));
 
-task('clean-production', () => del(config.paths.dist.root, { force: true }));
+task('clean:production', () => del(config.paths.dist.root, { force: true }));
 
-// Copy tasks
-task('copy-css', () => {
-    return src(config.cssFiles)
-        .pipe(gulpCopy(config.paths.dist.css, { prefix: 1 }))
-        .pipe(size());
-});
+// ============================================================================
+// CSS TASKS
+// ============================================================================
 
-task('copy-js', () => {
-    return src(config.jsFiles)
-        .pipe(gulpCopy(config.paths.dist.js, { prefix: 1 }))
-        .pipe(size());
-});
-
-task('copy-all', () => {
-    return src([
-        './**/*',
-        '!**/node_modules/**',
-        '!**/dist/**',
-        '!**/.git/**',
-        '!**/.DS_Store',
-        '!.editorconfig',
-        '!.jshintignore',
-        '!.jshintrc',
-        '!gulpfile.js',
-        '!package.json',
-        '!package-lock.json',
-        '!README.md',
-        '!.gitignore'
-    ])
-    .pipe(gulpCopy(config.paths.dist.root))
-    .pipe(size());
-});
-
-// Sass compilation
-task('sass', () => {
+// Compile SCSS to CSS
+task('styles:compile', () => {
     const sassCompiler = gulpSass(sass);
     return src(config.paths.src.scssMain)
         .pipe(plumber({ errorHandler: onError }))
-        .pipe(sassCompiler().on('error', sassCompiler.logError))
+        .pipe(sassCompiler({
+            outputStyle: 'expanded',
+            precision: 10
+        }).on('error', sassCompiler.logError))
         .pipe(autoprefixer({
             cascade: false,
-            overrideBrowserslist: ['last 2 versions', '> 1%', 'not dead']
+            overrideBrowserslist: config.browserslist
         }))
         .pipe(dest(config.paths.src.css))
         .pipe(rename({ suffix: '.min' }))
@@ -148,12 +124,12 @@ task('sass', () => {
             rebase: false
         }))
         .pipe(dest(config.paths.src.css))
-        .pipe(size());
+        .pipe(size({ showFiles: true }));
 });
 
-// CSS tasks
-task('vendor-css', () => {
-    return src(config.cssFiles)
+// Bundle vendor CSS
+task('styles:vendors', () => {
+    return src(config.vendorCss)
         .pipe(concat('vendors.css'))
         .pipe(rename({ suffix: '.min' }))
         .pipe(cleanCSS({
@@ -161,70 +137,141 @@ task('vendor-css', () => {
             rebase: false
         }))
         .pipe(dest(config.paths.src.css))
-        .pipe(size());
+        .pipe(size({ showFiles: true }));
 });
 
-task('app-css', () => {
-    return src(['./assets/css/vendors.min.css', './assets/css/style.min.css'])
+// Combine vendor and custom CSS
+task('styles:bundle', () => {
+    return src([
+        './assets/css/vendors.min.css',
+        './assets/css/style.min.css'
+    ])
         .pipe(concat('app.css'))
+        .pipe(rename({ suffix: '.min' }))
         .pipe(cleanCSS({
             level: 2,
             rebase: false
         }))
-        .pipe(rename({ suffix: '.min' }))
         .pipe(dest(config.paths.src.css))
-        .pipe(size());
+        .pipe(size({ showFiles: true }));
 });
 
-// JS tasks
-task('js', () => {
-    return src(config.jsFiles)
-        .pipe(jshint())
-        .pipe(jshint.reporter('jshint-stylish'))
-        .pipe(concat('build.js'))
+// Main styles task
+task('styles', series('styles:compile', 'styles:vendors', 'styles:bundle'));
+
+// ============================================================================
+// JAVASCRIPT TASKS
+// ============================================================================
+
+// Bundle vendor JS
+task('scripts:vendors', () => {
+    return src(config.vendorJs)
+        .pipe(concat('vendors.js'))
         .pipe(rename({ suffix: '.min' }))
         .pipe(terser())
         .pipe(dest(config.paths.src.js))
-        .pipe(size());
+        .pipe(size({ showFiles: true }));
 });
 
-// Injection tasks
-task('inject-js', () => {
-    return src(path.join(config.paths.dist.root, '*.html'))
-        .pipe(inject(src(config.productionJsFiles, { read: false }), {
-            starttag: '<!-- gulp:{{ext}} -->',
-            endtag: '<!-- endgulp -->',
-            relative: true
-        }))
-        .pipe(dest(config.paths.dist.root));
+// Bundle custom JS with linting
+task('scripts:custom', () => {
+    return src(config.customJs)
+        .pipe(plumber({ errorHandler: onError }))
+        .pipe(jshint())
+        .pipe(jshint.reporter('jshint-stylish'))
+        .pipe(concat('app.js'))
+        .pipe(rename({ suffix: '.min' }))
+        .pipe(terser())
+        .pipe(dest(config.paths.src.js))
+        .pipe(size({ showFiles: true }));
 });
 
-task('inject-css', () => {
-    return src(path.join(config.paths.dist.root, '*.html'))
-        .pipe(inject(src(config.productionCssFiles, { read: false }), {
-            starttag: '<!-- gulp:{{ext}} -->',
-            endtag: '<!-- endgulp -->',
-            relative: true
-        }))
-        .pipe(dest(config.paths.dist.root));
+// Main scripts task
+task('scripts', series('scripts:vendors', 'scripts:custom'));
+
+// ============================================================================
+// COPY TASKS
+// ============================================================================
+
+// Copy CSS to production
+task('copy:css', () => {
+    return src([
+        './assets/css/**/*.css',
+        '!./assets/css/**/*.map'
+    ])
+        .pipe(dest(config.paths.dist.css))
+        .pipe(size({ showFiles: true }));
 });
 
-task('remove-extra-code', () => {
-    return src(path.join(config.paths.dist.root, '*.html'))
-        .pipe(replace('<link rel="stylesheet" href="assets/css/app.min.css">', ''))
-        .pipe(replace('<script src="assets/js/build.min.js"></script>', ''))
-        .pipe(dest(config.paths.dist.root));
+// Copy JS to production
+task('copy:js', () => {
+    return src([
+        './assets/js/**/*.js',
+        '!./assets/js/**/*.map'
+    ])
+        .pipe(dest(config.paths.dist.js))
+        .pipe(size({ showFiles: true }));
 });
 
-// Zip tasks
-task('zip-production', () => {
+// Copy images to production
+task('copy:images', () => {
+    return src(config.paths.src.images)
+        .pipe(dest(config.paths.dist.images))
+        .pipe(size({ showFiles: true }));
+});
+
+// Copy fonts to production
+task('copy:fonts', () => {
+    return src(config.paths.src.fonts)
+        .pipe(dest(config.paths.dist.fonts))
+        .pipe(size({ showFiles: true }));
+});
+
+// Copy HTML and PHP to production
+task('copy:html', () => {
+    return src([
+        config.paths.src.html,
+        config.paths.src.php
+    ])
+        .pipe(dest(config.paths.dist.root))
+        .pipe(size({ showFiles: true }));
+});
+
+// Copy all static assets
+task('copy:assets', parallel(
+    'copy:css',
+    'copy:js',
+    'copy:images',
+    'copy:fonts',
+    'copy:html'
+));
+
+// ============================================================================
+// BUILD TASKS
+// ============================================================================
+
+// Development build
+task('build', series('styles', 'scripts'));
+
+// Production build
+task('build:production', series(
+    'clean:production',
+    'build',
+    'copy:assets'
+));
+
+// ============================================================================
+// ZIP TASKS
+// ============================================================================
+
+task('zip:production', () => {
     return src(path.join(config.paths.dist.root, '**/*'))
         .pipe(zip(`production-${config.fileName}`))
         .pipe(dest('./dist'))
-        .pipe(size());
+        .pipe(size({ showFiles: true }));
 });
 
-task('zip-dev', () => {
+task('zip:dev', () => {
     return src([
         './**/*',
         '.editorconfig',
@@ -237,12 +284,16 @@ task('zip-dev', () => {
         '!**/dist/**',
         '!**/.git/**'
     ])
-    .pipe(zip(`dev-${config.fileName}`))
-    .pipe(dest('dist'))
-    .pipe(size());
+        .pipe(zip(`dev-${config.fileName}`))
+        .pipe(dest('dist'))
+        .pipe(size({ showFiles: true }));
 });
 
-// Browser Sync task
+// ============================================================================
+// SERVE & WATCH TASKS
+// ============================================================================
+
+// Browser Sync server
 task('serve', () => {
     browserSync.init({
         server: {
@@ -256,37 +307,36 @@ task('serve', () => {
     });
 
     // Watch SCSS files
-    watch(config.paths.src.scss, series('sass', 'app-css')).on('change', browserSync.reload);
+    watch(config.paths.src.scss, series('styles')).on('change', browserSync.reload);
     
     // Watch JS files
-    watch(['./assets/js/**/*.js', '!./assets/js/**/*.min.js'], series('js')).on('change', browserSync.reload);
+    watch([
+        './assets/js/**/*.js',
+        '!./assets/js/**/*.min.js'
+    ], series('scripts')).on('change', browserSync.reload);
     
     // Watch HTML files
     watch('./*.html').on('change', browserSync.reload);
 });
 
-// Watch task (without server)
+// Watch without server
 task('watch', () => {
-    watch(config.paths.src.scss, series('build-css'));
-    watch(['./assets/js/app.js'], series('js'));
+    watch(config.paths.src.scss, series('styles'));
+    watch('./assets/js/**/*.js', series('scripts'));
 });
 
-// Build tasks
-task('build-css', series('sass', 'vendor-css', 'app-css'));
-
-task('build', series('build-css', 'js'));
+// ============================================================================
+// PRODUCTION TASK
+// ============================================================================
 
 task('production', series(
-    'clean-production',
-    'copy-all',
-    'copy-css',
-    'copy-js',
-    'inject-js',
-    'inject-css',
-    'remove-extra-code',
-    'zip-production',
-    'zip-dev'
+    'build:production',
+    'zip:production',
+    'zip:dev'
 ));
 
-// Default task
-task('default', series('build', 'watch'));
+// ============================================================================
+// DEFAULT TASK
+// ============================================================================
+
+task('default', series('build', 'serve'));
